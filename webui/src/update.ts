@@ -4,8 +4,8 @@ import type { Config } from './conifg/config'
 import { GITHUB_REPO, MOD_ID } from './constant'
 
 const RAW_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}`
-const UPDATE_JSON_URL = `${RAW_URL}/main/update.json`
-const NIGHTLY_LINK = `https://nightly.link/${GITHUB_REPO}/workflows/build/main?preview`
+const UPDATE_JSON_URL = `${RAW_URL}/Liquid/update.json`
+const NIGHTLY_LINK = `https://nightly.link/${GITHUB_REPO}/workflows/build/Liquid?preview`
 const BOT_BASE = `${RAW_URL}/bot`
 const MIRROR_BASE = 'https://gh.sevencdn.com/'
 const UPDATE_PROP = `/common/update/module.prop`
@@ -58,7 +58,7 @@ export class UpdateManager {
   }
 
   async getChangelog(channel: 'stable' | 'canary', versionCode?: number | null): Promise<string> {
-    if (channel === 'canary') return `A new version is available: ${versionCode ?? 'unknown'}`
+    if (channel === 'canary') return `New Version is Available: ${versionCode ?? 'Unknown'}`
     return this.#getStableChangelog()
   }
 
@@ -89,7 +89,7 @@ export class UpdateManager {
       await file.delete(zipPath)
       return true
     } catch {
-      throw new Error('Failed to update locales')
+      throw new Error('Failed to Update Locales')
     }
   }
 
@@ -115,7 +115,7 @@ export class UpdateManager {
 
   async #performStableUpdate(): Promise<boolean> {
     const response = await fetch(UPDATE_JSON_URL)
-    if (!response.ok) throw new Error('Failed to fetch stable update info')
+    if (!response.ok) throw new Error('Failed to Fetch Stable Update Info')
     const data = (await response.json()) as { zipUrl: string }
     return this.#downloadAndInstall(data.zipUrl)
   }
@@ -123,12 +123,12 @@ export class UpdateManager {
   async #getStableChangelog(): Promise<string> {
     try {
       const response = await fetch(UPDATE_JSON_URL)
-      if (!response.ok) return 'Failed to fetch changelog'
+      if (!response.ok) return 'Failed to Fetch Changelog'
       const data = (await response.json()) as { version?: string; changelog?: string }
-      if (!data.changelog || !data.version) return 'No changelog available'
+      if (!data.changelog || !data.version) return 'No Changelog Available'
 
       const changelogResp = await fetch(data.changelog)
-      if (!changelogResp.ok) return 'Failed to fetch changelog'
+      if (!changelogResp.ok) return 'Failed to Fetch Changelog'
       const fullChangelog = await changelogResp.text()
 
       const header = `### ${data.version}`
@@ -150,7 +150,7 @@ export class UpdateManager {
 
       return found ? result.join('\n').trim() : fullChangelog
     } catch {
-      return 'Failed to fetch changelog'
+      return 'Failed to Fetch Changelog'
     }
   }
 
@@ -215,10 +215,10 @@ export class UpdateManager {
     try {
       const mirrorResponse = await fetch(mirrorUrl)
       if (mirrorResponse.ok) return mirrorResponse
-      throw new Error(`Fetch failed: ${firstStatus} (direct), ${mirrorResponse.status} (mirror)`)
+      throw new Error(`Fetch Failed: ${firstStatus} (direct), ${mirrorResponse.status} (mirror)`)
     } catch (error) {
       if (error instanceof Error && error.message.startsWith('Fetch failed')) throw error
-      throw new Error(`Fetch failed: ${firstStatus} (direct), network error (mirror)`)
+      throw new Error(`Fetch Failed: ${firstStatus} (direct), network error (mirror)`)
     }
   }
 
