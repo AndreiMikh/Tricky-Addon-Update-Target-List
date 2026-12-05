@@ -1,6 +1,6 @@
 MODPATH=${0%/*}
 PATH=$PATH:/data/adb/ap/bin:/data/adb/ksu/bin:/data/adb/magisk
-HIDE_DIR="/data/adb/modules/.TA_utl"
+HIDE_DIR="/data/adb/modules/.TrickyAddon"
 TS="/data/adb/modules/tricky_store"
 OMK="/data/adb/modules/oh_my_keymint"
 TEES="/data/adb/modules/teesim"
@@ -16,18 +16,18 @@ fi
 
 . "$MODPATH/common/manager.sh"
 
-# Handle sensitive prop in background
+# Handle Sensitive Prop in Background
 sh "$MODPATH/prop.sh" &
 
-# Disable TSupport-A auto update target to prevent overwrite
+# Disable TSupport-A Auto Update Target to Prevent Overwrite
 if [ -d "$TSPA" ]; then
     touch "/storage/emulated/0/stop-tspa-auto-target"
 elif [ ! -d "$TSPA" ] && [ -f "/storage/emulated/0/stop-tspa-auto-target" ]; then
     rm -f "/storage/emulated/0/stop-tspa-auto-target"
 fi
 
-# Magisk manager show module even without module.prop
-# Move to a hidden folder to hide from Magisk manager
+# Magisk Manager Show Module even Without Module.prop
+# Move to a Hidden Folder to Hide From Magisk Manager
 hide_module() {
     # Don't hide module in runtime that has built-in webui
     [ -d "$RUNTIME/webroot" ] && return
@@ -41,9 +41,9 @@ hide_module() {
     MODPATH="$HIDE_DIR"
 }
 
-# Magisk operation
+# Magisk Operation
 if [ "$MANAGER" = "MAGISK" ]; then
-    # Hide module from Magisk manager
+    # Hide Module From Magisk Manager
     hide_module
     [ -f "$MODPATH/action.sh.old" ] && mv -f "$MODPATH/action.sh.old" "$MODPATH/action.sh"
 else
@@ -51,7 +51,7 @@ else
     [ -d "$HIDE_DIR" ] && rm -rf "$HIDE_DIR"
 fi
 
-# Symlink tricky store
+# Symlink TrickyStore
 if [ -f "$MODPATH/action.sh" ] && [ ! -e "$RUNTIME/action.sh" ]; then
     ln -s "$MODPATH/action.sh" "$RUNTIME/action.sh"
 fi
@@ -67,11 +67,11 @@ done
 
 sh "$MODPATH/common/get_extra.sh" --xposed >/dev/null 2>&1
 
-# Clean up
+# Cleanup
 if [ ! -d "$RUNTIME/webroot" ]; then
-    # Hide module from APatch, KernelSU, KSUWebUIStandalone, MMRL
+    # Hide Module From APatch, KernelSU, KSUWebUIStandalone, MMRL
     rm -f "$MODPATH/module.prop"
 
-    # Remove old TA_utl folder for Magisk
-    [ ! -f "$MODPATH/action.sh" ] || rm -rf "/data/adb/modules/TA_utl";
+    # Remove Old TrickyAddon Folder For Magisk
+    [ ! -f "$MODPATH/action.sh" ] || rm -rf "/data/adb/modules/TrickyAddon";
 fi
