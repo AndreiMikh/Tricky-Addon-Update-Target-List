@@ -1,7 +1,7 @@
-id=TA_utl
-name=Tricky Addon - Update Target List
-version=v5.0-beta.4
+id=TrickyAddon
+name=TrickyStore Addon
+version=v7.0.0
 versionCode=729
-author=KOWX712
-description=A WebUI to conifgure tricky store target.txt 
-updateJson=https://raw.githubusercontent.com/KOWX712/Tricky-Addon-Update-Target-List/main/update.json
+author=Andrei
+description=WebUI Use to Conifgure TrickyStore Target List
+updateJson=https://raw.githubusercontent.com/AndreiMikh/Tricky-Addon-Update-Target-List/Liquid/update.json
