@@ -11,9 +11,9 @@ elif [ -d "$TEES" ] && [ ! -e "$TEES/disable" ] && [ ! -e "$TEES/remove" ]; then
     RUNTIME="$TEES"
 else
     if [ -f "$MODPATH/action.sh" ]; then
-        [ -d "/data/adb/modules/TA_utl" ] && rm -rf "/data/adb/modules/TA_utl"
-        cp -rf "$MODPATH/common/update" "/data/adb/modules/TA_utl"
-        touch "/data/adb/modules/TA_utl/remove"
+        [ -d "/data/adb/modules/TrickyAddon" ] && rm -rf "/data/adb/modules/TrickyAddon"
+        cp -rf "$MODPATH/common/update" "/data/adb/modules/TrickyAddon"
+        touch "/data/adb/modules/TrickyAddon/remove"
     else
         touch "$MODPATH/remove"
     fi
