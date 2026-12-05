@@ -8,10 +8,10 @@ XPOSED="$MODPATH/tmp/xposed"
 
 mkdir -p "$MODPATH/tmp"
 
-if [ "$MODPATH" = "/data/adb/modules/.TA_utl/common" ]; then
-    MODDIR="/data/adb/modules/.TA_utl"
+if [ "$MODPATH" = "/data/adb/modules/.TrickyAddon/common" ]; then
+    MODDIR="/data/adb/modules/.TrickyAddon"
 else
-    MODDIR="/data/adb/modules/TA_utl"
+    MODDIR="/data/adb/modules/TrickyAddon"
 fi
 
 # probe for downloaders
