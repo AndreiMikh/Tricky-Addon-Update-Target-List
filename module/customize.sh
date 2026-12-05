@@ -8,7 +8,7 @@ MIN_KERNELSU_VERSION=32234
 MIN_APATCH_VERSION=11159
 
 eol_setup() {
-    old_modpath="/data/adb/modules/TA_utl"
+    old_modpath="/data/adb/modules/TrickyAddon"
 
     if [ -d "$old_modpath" ]; then
         # update link
@@ -20,17 +20,17 @@ eol_setup() {
     fi
 
     ui_print "$1"
-    abort "- EOL setup has been configured, valid keybox option now should work correctly"
+    abort "- EOL Setup has been Configured, Valid Keybox Option Now should Work Correctly"
 }
 
 ui_print " "
 if [ "$APATCH" ]; then
-    [ "$APATCH_VER_CODE" -ge $MIN_APATCH_VERSION ] || eol_setup "! Unsupported APatch version, please update APatch to $MIN_APATCH_VERSION or higher"
+    [ "$APATCH_VER_CODE" -ge $MIN_APATCH_VERSION ] || eol_setup "! Unsupported APatch Version, Please Update APatch to $MIN_APATCH_VERSION or Higher"
     ui_print "- APatch:$APATCH_VER│$APATCH_VER_CODE"
 elif [ "$KSU" ]; then
-    [ "$KSU_VER_CODE" -ge $MIN_KERNELSU_VERSION ] || eol_setup "! Unsupported KernelSU version, please update KernelSU to $MIN_KERNELSU_VERSION or higher"
+    [ "$KSU_VER_CODE" -ge $MIN_KERNELSU_VERSION ] || eol_setup "! Unsupported KernelSU Version, Please Update KernelSU to $MIN_KERNELSU_VERSION or Higher"
     if [ "$KSU_NEXT" ]; then
-        ui_print "- KernelSU Next:$KSU_KERNEL_VER_CODE│$KSU_VER_CODE"
+        ui_print "- KernelSU-Next:$KSU_KERNEL_VER_CODE│$KSU_VER_CODE"
     else
         ui_print "- KernelSU:$KSU_KERNEL_VER_CODE│$KSU_VER_CODE"
     fi
@@ -39,15 +39,15 @@ elif [ "$MAGISK_VER_CODE" ]; then
     ACTION=true
 else
     ui_print " "
-    ui_print "! recovery is not supported"
+    ui_print "! Recovery is Not Supported"
     abort " "
 fi
 
-[ -d "/data/adb/modules/tricky_store" ] || [ -d "/data/adb/modules/oh_my_keymint" ] || [ -d "/data/adb/modules/teesim" ] || ui_print "! Warning: Tricky store module not found"
+[ -d "/data/adb/modules/tricky_store" ] || [ -d "/data/adb/modules/oh_my_keymint" ] || [ -d "/data/adb/modules/teesim" ] || ui_print "! Warning: TrickyStore Module Not Found"
 
 ui_print "- Installing..."
 # Magisk cleanup
-rm -rf "/data/adb/modules/.TA_utl"
+rm -rf "/data/adb/modules/.TrickyAddon"
 
 if [ -n "$ACTION"]; then
     mkdir -p "$MODPATH/common/update/common"
@@ -67,10 +67,10 @@ if [ -f "/data/adb/boot_hash" ]; then
 fi
 
 ui_print " "
-ui_print "! This module is not a part of the Tricky Store module. DO NOT report any issues to Tricky Store if encountered."
+ui_print "! Module is Not a Part of the TrickyStore Module, Do Not Report any Issues to TrickyStore if Encountered"
 ui_print " "
 
 sleep 0.5
 
-ui_print "- Installation completed successfully! "
+ui_print "- Installation Completed Successfully"
 ui_print " "
