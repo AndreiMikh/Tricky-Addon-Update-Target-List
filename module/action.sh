@@ -1,14 +1,14 @@
 ###########################################
-## This file is NOT a part of Tricky Store
+## File is Not a Part of TrickyStore
 ###########################################
 
-MODPATH="/data/adb/modules/.TA_utl"
+MODPATH="/data/adb/modules/.TrickyAddon"
 ORG_PATH="$PATH"
 TMP_DIR="$MODPATH/common/tmp"
 APK_PATH="$TMP_DIR/base.apk"
 REPO="KOWX712/KsuWebUIStandalone"
 
-MOD_ID="TA_utl"
+MOD_ID="TrickyAddon"
 TS_ID="tricky_store"
 OMK_ID="oh_my_keymint"
 TEES_ID="teesim"
@@ -20,7 +20,7 @@ elif [ -d "/data/adb/modules/$OMK_ID" ] && [ ! -e "/data/adb/modules/$OMK_ID/rem
 elif [ -d "/data/adb/modules/$TEES_ID" ] && [ ! -e "/data/adb/modules/$TEES_ID/remove" ]; then
     ID=$MOD_ID
 else
-    echo "! Tricky Store not found"
+    echo "! TrickyStore Not Found"
     exit 1
 fi
 
@@ -51,17 +51,17 @@ get_webui() {
     echo "- Installing..."
     pm install -r "$APK_PATH" || {
         rm -f "$APK_PATH"
-        manual_download "! Error: APK installation failed, please download manually.."
+        manual_download "! Error: APK Installation Failed, Please Download Manually.."
     }
 
-    echo "- Done."
+    echo "- Done"
     rm -f "$APK_PATH"
 
     echo "- Launching WebUI..."
     am start -n "io.github.a13e300.ksuwebui/.WebUIActivity" -e id "$ID"
 }
 
-# Launch KSUWebUI standalone or MMRL, install KSUWebUI standalone if both are not installed
+# Launch KSUWebUI Standalone or MMRL, Install KSUWebUI Standalone if Both are Not Installed
 if pm path io.github.a13e300.ksuwebui >/dev/null 2>&1; then
     echo "- Launching WebUI in KSUWebUIStandalone..."
     am start -n "io.github.a13e300.ksuwebui/.WebUIActivity" -e id "$ID"
@@ -69,8 +69,8 @@ elif pm path com.dergoogler.mmrl.wx > /dev/null 2>&1; then
     echo "- Launching WebUI in WebUI X..."
     am start -n "com.dergoogler.mmrl.wx/.ui.activity.webui.WebUIActivity" -e MOD_ID "$ID"
 else
-    echo "! No WebUI app found"
+    echo "! No WebUI App Found"
     get_webui
 fi
 
-echo "- WebUI launched successfully."
+echo "- WebUI Launched Successfully"
