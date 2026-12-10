@@ -1,14 +1,14 @@
 #!/bin/sh
 
-# Tricky Addon Lite: Update Target List Script v2.8
-# GitHub Repository: https://github.com/KOWX712/Tricky-Addon-Update-Target-List/tree/main/lite-script_only
-# Telegram channel: https://t.me/kowchannel
+# tricky Addon Lite: Update Target List Script v2.8
+# gitHub Repository: https://github.com/AndreiMikh/Tricky-Addon-Update-Target-List/tree/Liquid/lite-script_only
+# telegram channel: https://t.me/kowchannel
 
-# This script will put all non-system app into /data/adb/tricky_store/target.txt
+# this script will put all non-system app into /data/adb/tricky_store/target.txt
 
 ###################################################
-# Configurable exclude and addition list
-# Don't remove default package names here
+# configurable exclude and addition list
+# don't remove default package names here
 ###################################################
 
 EXCLUDE="
@@ -32,14 +32,14 @@ icu.nullptr.nativetest"
 ###################################################
 
 echo " "
-echo "- Staring script..."
+echo "- staring script..."
 echo " "
-echo "- Adding apps to target.txt..."
+echo "- adding apps to target.txt..."
 
 EXCLUDE=$(echo "$EXCLUDE" | tr '\n' '|' | sed 's/^|//;s/|$//')
 ADDITION=$(echo "$ADDITION" | tr '\n' ' ' | sed 's/^ //;s/ $//')
 
-# Add all non-system apps to the target file and remove exclusions
+# add all non-system apps to the target file and remove exclusions
 su -c pm list packages -3 </dev/null 2>&1 | cat | awk -F: '{print $2}' | grep -Ev "$EXCLUDE" > /data/adb/tricky_store/target.txt
 
 # Add additional apps to the target file if they are not already present
@@ -50,4 +50,4 @@ for app in $ADDITION; do
 done
 
 echo " "
-echo "- All done!"
+echo "- all done!"
